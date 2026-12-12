@@ -22,7 +22,7 @@ Nobody is thinking here. Yet over many generations, strategies that earn more th
 
 The simplest and most famous answer to that question is the **replicator equation**, introduced by Peter Taylor and Leo Jonker in 1978 (the name "replicator dynamics" came a few years later, from Peter Schuster and Karl Sigmund). Let me build it up step by step.
 
-Say there are $$n$$ strategies (species), and $$x_i$$ is the fraction of the population playing strategy $$i$$. The fractions are all between 0 and 1 and add up to 1. The pay-off matrix $$A$$ tells us that a strategy-$$i$$ individual meeting a strategy-$$j$$ individual earns $$A_{ij}$$.
+Say there are $$n$$ strategies (or species, or types of players), and $$x_i$$ is the fraction of the population playing strategy $$i$$. The fractions are all between 0 and 1 and add up to 1. The pay-off matrix $$A$$ tells us that a strategy-$$i$$ individual meeting a strategy-$$j$$ individual earns $$A_{ij}$$.
 
 Because partners are met at random, a strategy-$$i$$ individual meets strategy $$j$$ with probability $$x_j$$. So its expected pay-off, its **fitness**, is
 
@@ -50,50 +50,64 @@ That's it. One line, and yet it hides a surprisingly rich world. A few things ar
 
 ## A map of every possible population
 
-With three species, any population is just three numbers $$(x_1, x_2, x_3)$$ that add up to 1. There is a neat way to draw all such mixes at once: a triangle, called the **simplex**.
+With three players, any population is just three numbers $$(x_1, x_2, x_3)$$ that add up to 1. There is a neat way to draw all such mixes at once: a triangle, called the **simplex**.
 
-- Each **corner** is a population made up of only one species.
-- Each **edge** is a population where one species is extinct and only two remain.
+- Each **corner** is a population made up of only one player.
+- Each **edge** is a population where one player has vanished and only two remain.
 - The **centre** is the perfectly balanced mix $$(\tfrac13, \tfrac13, \tfrac13)$$.
-- Every other point inside is some mix of all three. The closer a point is to a corner, the more of that species there is.
+- Every other point inside is some mix of all three. The closer a point is to a corner, the more of that player there is.
 
-As time passes, the population state moves around inside this triangle, and the replicator equation tells it which way to go. In the animations below, the faint arrows show the direction the population is pushed at each point, the open circle is where we start, and the purple trail is the path the population takes over time. The plot on the right shows the same story as the share of each species over time.
+As time passes, the population moves around inside this triangle, and the replicator equation tells it which way to go. In the animations below, the faint arrows show the direction the population is pushed at each point, the open circle is where we start, and the purple trail is the path it takes over time. The plot on the right tells the same story as the share of each player over time.
 
-## The game: Rock, Paper, Scissors
+## The game: people versus a virus
 
-Let's use the most famous three-strategy game of all. Rock beats Scissors, Scissors beats Paper, and Paper beats Rock. Let's say a win earns $$a$$, a loss costs $$b$$, and a tie earns nothing. Ordering the strategies as (Rock, Paper, Scissors), the pay-off matrix is
+Let's put this to work on something we have all lived through: a virus spreading through a population of humans. Our three players are
+
+- **Unvaccinated people,**
+- **the Virus,**
+- **Vaccinated people.**
+
+Each one beats one of the others and loses to the third:
+
+- **The Virus beats Unvaccinated people.** It can infect them freely.
+- **Vaccinated people beat the Virus.** The vaccine blocks it.
+- **Unvaccinated people "beat" Vaccinated people.** This one is sneakier. When the virus is rare, skipping the vaccine seems to cost nothing, because everyone else's immunity is protecting you. The unvaccinated get the benefit without paying the cost (the time, the sore arm, the worry about side effects). Economists call this **free-riding**.
+
+Let's say the winner of each encounter gains $$a$$, the loser loses $$b$$, and a tie earns nothing. Ordering the players as (Unvaccinated, Virus, Vaccinated), the pay-off matrix is
 
 $$
 A = \begin{pmatrix} 0 & -b & a \\ a & 0 & -b \\ -b & a & 0 \end{pmatrix}.
 $$
 
-This is not just a playground game. Nature plays it too. In the side-blotched lizard, studied by Barry Sinervo and Curtis Lively (1996), males come in three throat colours with three mating strategies: aggressive orange-throated males take over the territories of blue-throated males, blue-throated males guard their mates well enough to beat the sneaky yellow-throated males, and the yellow-throated "sneakers" steal matings from the busy orange males. Similar rock-paper-scissors loops have been found in bacteria too (Kerr and colleagues, 2002).
+If this looks familiar, it is exactly the game of **Rock, Paper, Scissors**. Nature plays this game too. In the side-blotched lizard, studied by Barry Sinervo and Curtis Lively (1996), aggressive orange-throated males take over the territories of blue-throated males, the mate-guarding blue-throated males beat the sneaky yellow-throated males, and the yellow-throated "sneakers" steal matings from the busy orange males.
 
-Since no strategy beats everyone, there is one natural candidate for co-existence: the balanced mix $$(\tfrac13, \tfrac13, \tfrac13)$$. At that point every strategy earns exactly the same fitness, $$\tfrac{a-b}{3}$$, so it is a rest point. The real question is: **if the population starts somewhere else, does it ever get there?**
+*A quick honest note:* putting people and a virus into one "population" is a cartoon. You can read the Virus share as "how widespread the virus currently is". Real epidemic models are more detailed than this. But the cartoon captures the logic of the cycle very well, and more realistic models of vaccinating behaviour show the same kind of see-saw (Bauch, 2005).
 
-The surprising answer is that it depends entirely on whether winning gains you more than losing costs you. To see this, I'll start every simulation from the same lopsided population, with 70% Rock, 20% Paper and 10% Scissors, and only change $$a$$ and $$b$$.
+Since nobody beats everyone, there is one natural candidate for a balance: the mix $$(\tfrac13, \tfrac13, \tfrac13)$$, where every player earns exactly the same pay-off, $$\tfrac{a-b}{3}$$. So it is a rest point. The real question is: **if the population starts somewhere else, does it ever get there?**
+
+The surprising answer is that it depends entirely on whether winning gains more than losing costs. To see this, I'll start every simulation from the same population, mostly unvaccinated with a little virus going around (70% Unvaccinated, 20% Virus, 10% Vaccinated), and only change $$a$$ and $$b$$.
 
 ### Case 1: wins outweigh losses ($$a = 2,\ b = 1$$)
 
-![Replicator dynamics, Case 1: the population spirals in to the balanced mix](/images/blog/rps_stable.gif)
+![Replicator dynamics, Case 1: the population spirals in to a steady balance](/images/blog/virus_stable.gif)
 
-Rock is the majority at first, so Paper (which beats Rock) does best and grows. But as Paper takes over, Scissors (which beats Paper) gets its chance, and then Rock comes back again. The population chases itself around in a circle, but each swing is a little smaller than the last. The trail spirals inwards and settles at the centre. **All three species co-exist, in equal numbers, for good.**
+With so many unvaccinated people around, the virus spreads. Seeing the outbreak, more people get vaccinated, and the virus is pushed back. Once the virus is rare, people relax and skip the vaccine, so the unvaccinated share grows again, and the virus gets another chance. The population chases itself around in a circle, but each swing is a little smaller than the last. The trail spirals inwards and settles at the centre. **The virus doesn't disappear, but it is kept in check, and vaccination levels stay steady.**
 
-In fact, this happens from *every* starting point inside the triangle (as long as all three species are present). The balanced mix is a **global attractor**.
+In fact, this happens from *every* starting point inside the triangle (as long as all three players are present). The balanced point is a **global attractor**.
 
 ### Case 2: wins and losses balance ($$a = b = 1$$)
 
-![Replicator dynamics, Case 2: the population loops around the same closed orbit forever](/images/blog/rps_neutral.gif)
+![Replicator dynamics, Case 2: the population loops around the same closed orbit forever](/images/blog/virus_neutral.gif)
 
-This is the classic zero-sum version of the game: whatever one player wins, the other loses. Now the population still cycles Rock → Paper → Scissors → Rock, but the swings neither shrink nor grow. The trail goes around one closed loop and then traces exactly the same loop again, forever. The population never settles down, and it never collapses either. Start a bit closer to the centre and you get a smaller loop. Start further away and you get a bigger one.
+This is the zero-sum version of the game: whatever one player wins, the other loses. The cycle of *outbreak → vaccination → complacency → outbreak* is still there, but now the waves neither shrink nor grow. The trail goes around one closed loop and then traces exactly the same loop again, forever. Start a bit closer to the centre and you get gentler waves. Start further away and you get bigger ones.
 
 ### Case 3: losses outweigh wins ($$a = 1,\ b = 2$$)
 
-![Replicator dynamics, Case 3: the population spirals outwards and keeps moving around the edges](/images/blog/rps_unstable.gif)
+![Replicator dynamics, Case 3: the population spirals outwards and keeps moving around the edges](/images/blog/virus_unstable.gif)
 
-Now every swing is a little *bigger* than the last. The trail spirals outwards, and soon the population is hugging the edges of the triangle, racing from corner to corner: almost all Rock, then almost all Paper, then almost all Scissors, and round again. Look at the right-hand plot. Each species takes turns being almost 100% of the population and almost 0%. And notice how the population lingers longer and longer near each corner, so the "booms" and "busts" get longer each time around.
+Now every swing is a little *bigger* than the last. The trail spirals outwards, and soon the population is hugging the edges of the triangle, racing from corner to corner: almost everyone unvaccinated, then a huge outbreak, then almost everyone vaccinated, then a long quiet stretch where people forget why they bothered, and round again. Look at the right-hand plot. Each player takes turns being almost everything and almost nothing. And notice how the quiet stretches near each corner get longer and longer, so each new wave comes as more of a surprise.
 
-Mathematically, no species ever reaches exactly zero, so the model says the cycle goes on forever. But in a real, finite population, a species that drops to a tiny fraction can easily be wiped out by plain bad luck. So in this case, co-existence is very fragile.
+This boom-and-bust pattern is not just a cartoon. In the 1970s, a scare over the whole-cell pertussis (whooping cough) vaccine in England and Wales led to a sharp drop in vaccination, followed by large whooping cough epidemics. Chris Bauch (2005) showed that a game-theoretic model of people imitating each other's vaccination choices can reproduce this kind of swing.
 
 ## Why does it happen? A short proof
 
@@ -117,17 +131,63 @@ The term in brackets is never negative, and it is zero only at the centre. So th
 
 I also checked this numerically. Starting from (0.7, 0.2, 0.1), $$V$$ begins at 0.014. With $$a=2, b=1$$ it climbs to $$\tfrac{1}{27} \approx 0.037$$. With $$a=b=1$$ it stays at 0.014 throughout. With $$a=1, b=2$$ it falls towards 0.
 
+## Vaccines and herd immunity: the Prisoner's Dilemma returns
+
+That free-riding idea deserves a closer look, because it connects straight back to the Prisoner's Dilemma we started with.
+
+**Herd immunity** is what happens when enough people are immune that a virus can no longer find enough new people to infect. Every virus has a number called $$R_0$$, the average number of people one infected person passes it on to in a fully susceptible population. If a fraction $$p$$ of people are vaccinated (with a vaccine that fully protects), each infected person can only pass the virus to about $$R_0(1-p)$$ others. Once that drops below 1, outbreaks fizzle out. So herd immunity needs
+
+$$
+p \;\ge\; 1 - \frac{1}{R_0}.
+$$
+
+For measles, $$R_0$$ is often quoted at around 12 to 18, which means roughly 92% to 94% of people need to be immune. That's why public health targets for measles are usually around 95%.
+
+Herd immunity protects *everyone*, including people who can't be vaccinated, like newborns or people with weak immune systems. But it creates a dilemma. Think about it from one person's point of view:
+
+- If very few people are vaccinated, the virus is everywhere, so vaccinating is clearly worth it.
+- If almost everyone is vaccinated, the virus has nowhere to go, so the *personal* benefit of vaccinating gets very small, and even a tiny perceived risk can seem to outweigh it.
+
+So the more people vaccinate, the less reason each individual feels to vaccinate. Chris Bauch and David Earn (2004) studied exactly this as a game. Here is a simplified version.
+
+There are two strategies, **vaccinate** or **don't**. Let $$r$$ be how risky people *believe* the vaccine is, compared to catching the disease. In a simple model of a disease that keeps circulating, an unvaccinated person eventually catches it with probability
+
+$$
+\pi(p) = 1 - \frac{1}{R_0\,(1-p)} \quad \text{(and 0 once herd immunity is reached).}
+$$
+
+People look around, see who is doing better, and copy them. That turns out to be the replicator equation again, now with just two strategies:
+
+$$
+\frac{dp}{dt} = k\, p\,(1-p)\,\big(\pi(p) - r\big),
+$$
+
+where $$k$$ is how quickly people copy each other. Vaccination grows while the risk of infection is bigger than the perceived risk of the vaccine, and shrinks otherwise. It settles where the two are equal:
+
+$$
+p^{*} = 1 - \frac{1}{R_0\,(1-r)} \;<\; 1 - \frac{1}{R_0}.
+$$
+
+As long as people see *any* risk in the vaccine ($$r > 0$$), the coverage that self-interest settles on is **always below the herd-immunity threshold**. Here is what that looks like for a made-up virus with $$R_0 = 5$$, where people believe the vaccine carries a quarter of the harm of the disease:
+
+![The vaccination game: coverage settles below the herd immunity threshold](/images/blog/vaccination_game.gif)
+
+Herd immunity here needs 80% coverage, but both populations end up at about 73%. The bottom curve starts at 45% and climbs, because with so little vaccination the virus is everywhere. The top curve is the striking one. It starts at 97%, safely inside the herd-immunity zone. But with the disease gone, people see no reason to vaccinate, so they gradually stop, and the population slides back out of herd immunity.
+
+This is the Prisoner's Dilemma all over again. Each person, thinking only of themselves, makes a choice that seems sensible, and together they end up worse off than if they had all cooperated. I want to be clear that this is not an argument against vaccines. Quite the opposite. In reality, approved vaccines carry very small risks compared to the diseases they prevent. It is the *perceived* risk ($$r$$) that drives these choices. The game shows why **trust and good information matter so much**: lowering $$r$$, through clear communication about how safe vaccines are, pushes $$p^{*}$$ up towards the herd-immunity threshold. It also shows why societies use school vaccination requirements and public health campaigns. They change the pay-offs so that the individually sensible choice and the collectively good choice line up again.
+
 ## So how do species co-survive?
 
-Coming back to the question in the title, the rock-paper-scissors game gives a surprisingly clear answer:
+Coming back to the question in the title, these games give a surprisingly clear answer:
 
-1. **Co-existence does not need a winner.** When no strategy beats everyone, every strategy can survive, simply because each one is kept in check by another.
-2. **Whether co-existence is stable depends on the balance between gains and losses.** If a win gains more than a loss costs, the cycles calm down and the species settle into a steady balance. If losses hurt more, the cycles grow wilder and wilder, and species spend long stretches on the edge of extinction.
-3. **Nobody needs to be rational.** Unlike the prisoners in the Prisoner's Dilemma, none of these "players" are thinking. All of this comes purely from who reproduces faster than average.
+1. **Co-existence does not need a winner.** When no player beats everyone, every player can survive, simply because each one is kept in check by another.
+2. **Whether co-existence is stable depends on the balance between gains and losses.** If a win gains more than a loss costs, the cycles calm down and everything settles into a steady balance. If losses hurt more, the cycles grow wilder and wilder, with long quiet stretches broken by huge waves.
+3. **Nobody needs to be rational.** None of these "players" are working anything out. All of this comes purely from who does better than average, and who copies whom.
+4. **What's best for each can be bad for all.** From prisoners to vaccines, when individuals each chase their own best pay-off, the group can end up somewhere nobody would have chosen.
 
-There is much more to explore from here, like adding mutations, spatial structure (who meets whom), and finite populations where chance plays a role. But I hope this gives a feel for how a simple one-line equation can produce such different stories.
+There is much more to explore from here, like mutations, spatial structure (who meets whom), and small populations where chance plays a big role. But I hope this gives a feel for how a simple one-line equation can tell such different stories.
 
-*If you would like to play with the payoff numbers or starting points yourself, here is the <u><a href="/files/code/replicator_dynamics.py">Python code</a></u> I used to make these animations.*
+*If you would like to play with the pay-off numbers or starting points yourself, here is the <u><a href="/files/code/replicator_dynamics.py">Python code</a></u> I used to make these animations.*
 
 ### References
 
@@ -136,5 +196,8 @@ There is much more to explore from here, like adding mutations, spatial structur
 - P. Schuster and K. Sigmund (1983). Replicator dynamics. *Journal of Theoretical Biology*, 100, 533–538.
 - E. C. Zeeman (1980). Population dynamics from game theory. In *Global Theory of Dynamical Systems*, Lecture Notes in Mathematics 819, Springer.
 - B. Sinervo and C. M. Lively (1996). The rock–paper–scissors game and the evolution of alternative male strategies. *Nature*, 380, 240–243.
-- B. Kerr, M. A. Riley, M. W. Feldman and B. J. M. Bohannan (2002). Local dispersal promotes biodiversity in a real-life game of rock–paper–scissors. *Nature*, 418, 171–174.
+- C. T. Bauch and D. J. D. Earn (2004). Vaccination and the theory of games. *Proceedings of the National Academy of Sciences*, 101(36), 13391–13394.
+- C. T. Bauch (2005). Imitation dynamics predict vaccinating behaviour. *Proceedings of the Royal Society B*, 272, 1669–1675.
+- F. M. Guerra et al. (2017). The basic reproduction number (R0) of measles: a systematic review. *The Lancet Infectious Diseases*, 17(12), e420–e428.
+- R. M. Anderson and R. M. May (1991). *Infectious Diseases of Humans: Dynamics and Control*. Oxford University Press.
 - J. Hofbauer and K. Sigmund (1998). *Evolutionary Games and Population Dynamics*. Cambridge University Press.
