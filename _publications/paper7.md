@@ -4,15 +4,15 @@ artag: "journal"
 collection: publications
 permalink: /publication/paper7
 reviewtype: "Accepted"
-excerpt: 'The paper presents the first polynomial time algorithm for the continous maximum capacity path interdiction problem.'
+excerpt: 'The paper presents the first polynomial time algorithm for the continuous maximum capacity path interdiction problem.'
 date: 2022-05-14
 authors: "J. Tayyebi, A. Mitra, J. Sefair,"
 venue: "European Journal of Operational Research"
-volume: "0"
-pages: "339-359"
-year: "2022"
+volume: "305"
+pages: "38-52"
+year: "2023"
 paperurl: 'https://www.sciencedirect.com/science/article/abs/pii/S0377221722004027'
-citation: 'Javad Tayyebi, Ankan Mitra, Jorge A. Sefair (2022) "The continuous maximum capacity path interdiction problem", European Journal of Operational Research'
+citation: 'Javad Tayyebi, Ankan Mitra, Jorge A. Sefair (2023) "The continuous maximum capacity path interdiction problem", European Journal of Operational Research, 305(1), 38–52'
 doi: 'https://doi.org/10.1016/j.ejor.2022.05.028'
 
 ---
