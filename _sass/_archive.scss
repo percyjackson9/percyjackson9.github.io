@@ -12,6 +12,7 @@
   @include breakpoint($large) {
     @include span(10 of 12 last);  /* change 10 of 12 last to 12 of 12 */
     @include prefix(0.5 of 12);
+    @include suffix(2 of 12);      /* same comfortable reading width as the About page */
   }
 
   a {
