@@ -50,7 +50,7 @@
 }
 
 .page__lead {
-  font-family: $georgia;
+  font-family: $global-font-family;
   font-size: $type-size-4;
 }
 
@@ -62,7 +62,7 @@
 
   p, li, dl {
     font-size: $type-size-5; /* body content of homepage*/
-    font-family: $garamond;
+    font-family: $global-font-family;
     color: $dark-gray;
   }
 
@@ -93,7 +93,7 @@
 
   dt {
     margin-top: 1em;
-    font-family: $garamond;
+    font-family: $global-font-family;
     font-weight: bold;
   }
 
