@@ -6,7 +6,7 @@ permalink: /publication/paper8
 reviewtype: "Accepted"
 excerpt: 'This work presents an exact approach based on mixed-integer programming to optimize sensor placement in a wastewater network. The primary goal is to maximize the amount of information captured from the network while narrowing down the potential geographical sources of chemical or biological markers (i.e., signals).'
 date: 2025-01-06
-authors: "A. Mitra, J. Sefair, T. Grubesic, E. Helderop, J. R. Nelson, E. J. Bienenstock, A. Palladino, A. Valenti, J. Martens"
+authors: "A. Mitra, J. Sefair, T. Grubesic, E. Helderop, J. R. Nelson, E. J. Bienenstock, A. Palladino, A. Valenti, J. Mertens,"
 venue: "IISE Transactions"
 volume: "57(10)"
 pages: "1182-1197"
