@@ -1,0 +1,54 @@
+name: Update citation counts
+
+on:
+  schedule:
+    - cron: "17 14 * * 1" # every Monday, 14:17 UTC
+  workflow_dispatch: # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write # commit _data/citations.yml
+  pages: write # ask GitHub Pages to rebuild afterwards
+
+concurrency:
+  group: citations
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet "scholarly==1.7.11" pyyaml requests
+
+      - name: Fetch citation counts
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: .venv/bin/python scripts/update_citations.py
+
+      - name: Commit if the numbers changed
+        id: commit
+        run: |
+          if git diff --quiet -- _data/citations.yml; then
+            echo "No change."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/citations.yml
+          git commit -m "Update citation counts"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Pushes made with the workflow token may not start a Pages build on
+      # their own, so request one explicitly.
+      - name: Rebuild GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages build request failed; the next push will rebuild the site."

@@ -1,0 +1,11 @@
+{% assign c = site.data.citations %}
+{% if c and c.citations %}
+<div class="cite-block">
+  <div class="cite-stats">
+    <div class="cite-stat"><span class="cite-num">{{ c.citations }}</span><span class="cite-label">Citations</span></div>
+    <div class="cite-stat"><span class="cite-num">{{ c.h_index }}</span><span class="cite-label">h-index</span></div>
+    <div class="cite-stat"><span class="cite-num">{{ c.i10_index }}</span><span class="cite-label">i10-index</span></div>
+  </div>
+  <p class="cite-note">Source: <a href="{{ c.source_url }}">{{ c.source }}</a> &middot; updated {{ c.updated | date: "%b %-d, %Y" }} &middot; refreshed automatically every week</p>
+</div>
+{% endif %}
