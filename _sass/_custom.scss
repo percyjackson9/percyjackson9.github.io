@@ -397,3 +397,15 @@ h2.news-heading {
 @media (prefers-reduced-motion: reduce) {
   .impact-line { transition: none; }
 }
+
+/* Links inside running text: make them look clickable */
+.page__content p a:not(.btn),
+.page__content li a:not(.btn),
+.archive > p a,
+.archive > ul li a {
+  color: #2e7d5b;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+
+  &:hover { color: #123524; }
+}
