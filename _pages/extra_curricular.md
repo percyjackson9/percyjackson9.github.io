@@ -7,12 +7,20 @@ redirect_from:
   - /extrac
 ---
 
+<h2 class="news-heading">Music</h2>
+
 Apart from academics, I am passionate about music and painting. I did my elementary training of Hindustani Classical Music and Rabindra-sangeet, from a very young age, and continued until my high school days. I also got several opportunities to perform live on stage, in front of local audiences, however not all of them could get video recorded. Below are a few links to my performances during my undergraduate studies at Jadavpur University!
 
 <u><a href="https://www.youtube.com/watch?v=_fJtOZqibq4" rel="permalink"> Youtube: Aaoge Jab Tum performance</a></u>  
 <u><a href="https://www.youtube.com/watch?v=rgapQ-iJ04I" rel="permalink"> Youtube: Shree Ganeshay Dheemahi performance</a></u>  
 
+These days I am also learning to play the piano.
+
+<h2 class="news-heading">Table Tennis</h2>
+
 I also like to play Table Tennis! (Timo Boll is my favorite player). If you happen to be around Chicago and want to play a game or two, definitely let me know!
+
+<h2 class="news-heading">Sketching</h2>
 
 Some of my pencil sketches are here below!!!!!
 
@@ -31,6 +39,16 @@ Some of my pencil sketches are here below!!!!!
 <div class="sketch-dots"></div>
 
 <div class="instagram-row"><a class="instagram-link" href="https://instagram.com/ankan.creations" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 6.5A4.5 4.5 0 1 0 16.5 13 4.5 4.5 0 0 0 12 8.5zM18.7 6.2a1.1 1.1 0 1 0 1.1 1.1 1.1 1.1 0 0 0-1.1-1.1z"/></svg> More sketches on Instagram &rarr;</a></div>
+
+<h2 class="news-heading">Gardening</h2>
+
+At home, I have recently started some basic gardening with houseplants.
+
+<h2 class="news-heading">Photography</h2>
+
+I also enjoy photography, and I share my favourite shots on Instagram at <strong>@ankan.behind.the.lens</strong>. Come take a look!
+
+<div class="instagram-row"><a class="instagram-link" href="https://www.instagram.com/ankan.behind.the.lens/" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 6.5A4.5 4.5 0 1 0 16.5 13 4.5 4.5 0 0 0 12 8.5zM18.7 6.2a1.1 1.1 0 1 0 1.1 1.1 1.1 1.1 0 0 0-1.1-1.1z"/></svg> More photos on Instagram &rarr;</a></div>
 
 <script>
 (function () {
