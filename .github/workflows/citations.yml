@@ -23,7 +23,7 @@ jobs:
       - name: Install dependencies
         run: |
           python3 -m venv .venv
-          .venv/bin/pip install --quiet "scholarly==1.7.11" pyyaml requests
+          .venv/bin/pip install --quiet "scholarly==1.7.11" "bibtexparser<2" pyyaml requests
 
       - name: Fetch citation counts
         env:

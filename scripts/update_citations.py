@@ -109,10 +109,12 @@ def main():
             new = fetch()
         except Exception as e:  # network error, CAPTCHA, timeout, parse error
             print(f"{name}: failed ({type(e).__name__}: {e})")
+            print(f"::warning::{name} fetch failed: {type(e).__name__}")
             continue
         ok, why = looks_valid(new, old)
         if not ok:
             print(f"{name}: ignored result {new} ({why})")
+            print(f"::warning::{name} result ignored: {why}")
             continue
         new["updated"] = dt.date.today().isoformat()
         DATA_FILE.write_text(
