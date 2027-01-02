@@ -60,7 +60,7 @@ $code-background-color-dark : $light-gray;
 $text-color                 : $dark-gray;
 $border-color               : $dark-gray;
 
-$primary-color              : #392BE0;
+$primary-color              : #2e7d5b;
 $success-color              : #62c462;
 $warning-color              : #f89406;
 $danger-color               : #ee5f5b;
@@ -70,6 +70,8 @@ $info-color                 : $dark-gray;
 $lavender                   : #E6E6FA;
 $pistachio                  : #D3E6DB;
 $ghost-white                : #F8F8FF;
+$phthalo                    : #123524;
+$mint                       : #EAF3EE;
 $behance-color              : #1769FF;
 $dribbble-color             : #ea4c89;
 $facebook-color             : #3b5998;
@@ -100,14 +102,14 @@ $masthead-link-color        : mix(#000, $primary-color, 50%);
 $masthead-link-color-hover  : mix(#000, $primary-color, 25%);
 
 /* background */
-$primary-background         : $lavender;
-$masthead-header            : mix(#000, $primary-background, 10%);
+$primary-background         : $mint;
+$masthead-header            : mix($phthalo, $primary-background, 14%);
 $masthead                   : $masthead-header;
 $page-body                  : $primary-background;
 $page-content               : $primary-background;
 $page-sidebar               : $primary-background;
 $page-base                  : $primary-background;
-$page-footer                : mix(#000, $primary-background, 10%);
+$page-footer                : mix($phthalo, $primary-background, 14%);
 
 
 /*

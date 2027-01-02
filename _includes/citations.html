@@ -1,11 +1,105 @@
+{% comment %}
+  Research Impact card for the About page.
+  Data: _data/citations.yml, refreshed weekly by .github/workflows/citations.yml.
+  The numbers are plain HTML; the small line chart is drawn by the script below.
+{% endcomment %}
 {% assign c = site.data.citations %}
 {% if c and c.citations %}
-<div class="cite-block">
-  <div class="cite-stats">
-    <div class="cite-stat"><span class="cite-num">{{ c.citations }}</span><span class="cite-label">Citations</span></div>
-    <div class="cite-stat"><span class="cite-num">{{ c.h_index }}</span><span class="cite-label">h-index</span></div>
-    <div class="cite-stat"><span class="cite-num">{{ c.i10_index }}</span><span class="cite-label">i10-index</span></div>
+<section class="impact" id="research-impact" aria-labelledby="impact-title">
+  <div class="impact-head">
+    <h2 class="news-heading impact-title" id="impact-title">Research Impact</h2>
+    <a class="impact-source" href="{{ c.source_url }}"><span class="impact-dot" aria-hidden="true"></span>{{ c.source }}</a>
   </div>
-  <p class="cite-note">Source: <a href="{{ c.source_url }}">{{ c.source }}</a> &middot; updated {{ c.updated | date: "%b %-d, %Y" }} &middot; refreshed automatically every week</p>
-</div>
+
+  <div class="impact-card">
+    <div class="impact-stats">
+      <div class="impact-stat">
+        <span class="impact-num">{{ c.citations }}</span>
+        <span class="impact-label">Citations</span>
+      </div>
+      <div class="impact-stat">
+        <span class="impact-num">{{ c.h_index }}</span>
+        <span class="impact-label">h-index</span>
+      </div>
+      <div class="impact-stat">
+        <span class="impact-num">{{ c.i10_index }}</span>
+        <span class="impact-label">i10-index</span>
+      </div>
+    </div>
+
+    {% if c.per_year and c.per_year.size > 1 %}
+    <div class="impact-chart" id="impact-chart" role="img"
+         aria-label="Total citations over time: {% assign run = 0 %}{% for p in c.per_year %}{% assign run = run | plus: p.count %}{{ p.year }}: {{ run }}{% unless forloop.last %}, {% endunless %}{% endfor %}"></div>
+    {% endif %}
+  </div>
+
+  <p class="impact-note">Updated {{ c.updated | date: "%b %-d, %Y" }} &middot; refreshed automatically every week</p>
+  <div class="impact-tip" id="impact-tip" hidden></div>
+</section>
+
+{% if c.per_year and c.per_year.size > 1 %}
+<script>
+(function () {
+  var perYear = {{ c.per_year | jsonify }};
+  var box = document.getElementById('impact-chart');
+  var tip = document.getElementById('impact-tip');
+  var root = document.getElementById('research-impact');
+  if (!box) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+
+  var W = 600, H = 110, P = { l: 4, r: 4, t: 8, b: 4 };
+  var run = 0;
+  var pts = perYear.map(function (d) { run += d.count; return { year: d.year, count: d.count, total: run }; });
+  var max = run || 1;
+  pts.forEach(function (p, i) {
+    p.x = P.l + i * (W - P.l - P.r) / (pts.length - 1);
+    p.y = H - P.b - p.total * (H - P.t - P.b) / max;
+  });
+  var line = pts.map(function (p, i) { return (i ? 'L' : 'M') + p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ');
+  var base = H - P.b;
+
+  var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'impact-svg', 'aria-hidden': 'true' }, box);
+  el('path', { d: line + ' L' + pts[pts.length - 1].x + ',' + base + ' L' + pts[0].x + ',' + base + ' Z', class: 'impact-area' }, svg);
+  var stroke = el('path', { d: line, class: 'impact-line' }, svg);
+  var dot = el('circle', { r: 3.5, class: 'impact-hover', opacity: 0 }, svg);
+
+  var years = document.createElement('div');
+  years.className = 'impact-years';
+  years.innerHTML = '<span>' + pts[0].year + '</span><span>' + pts[pts.length - 1].year + '</span>';
+  box.appendChild(years);
+
+  function move(evt) {
+    var r = svg.getBoundingClientRect();
+    var cx = (evt.touches ? evt.touches[0].clientX : evt.clientX);
+    var px = (cx - r.left) * W / r.width, best = pts[0];
+    pts.forEach(function (p) { if (Math.abs(p.x - px) < Math.abs(best.x - px)) best = p; });
+    dot.setAttribute('cx', best.x); dot.setAttribute('cy', best.y); dot.setAttribute('opacity', 1);
+    tip.innerHTML = '<strong>' + best.year + '</strong> &middot; ' + best.total + ' total (+' + best.count + ')';
+    tip.hidden = false;
+    var rr = root.getBoundingClientRect();
+    var left = r.left - rr.left + best.x * r.width / W - tip.offsetWidth / 2;
+    tip.style.left = Math.max(0, Math.min(left, rr.width - tip.offsetWidth)) + 'px';
+    tip.style.top = (r.top - rr.top + best.y * r.height / H - tip.offsetHeight - 10) + 'px';
+  }
+  svg.addEventListener('mousemove', move);
+  svg.addEventListener('touchstart', move, { passive: true });
+  svg.addEventListener('mouseleave', function () { dot.setAttribute('opacity', 0); tip.hidden = true; });
+
+  // gentle draw-in when the card scrolls into view (skipped for reduced motion)
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+  var len = stroke.getTotalLength();
+  stroke.style.strokeDasharray = len; stroke.style.strokeDashoffset = len;
+  root.classList.add('impact-anim');
+  var io = new IntersectionObserver(function (es) {
+    if (!es[0].isIntersecting) return;
+    root.classList.add('is-visible');
+    stroke.style.strokeDashoffset = 0;
+    io.disconnect();
+  }, { threshold: 0.3 });
+  io.observe(box);
+})();
+</script>
+{% endif %}
 {% endif %}
