@@ -261,46 +261,139 @@ h2.news-heading {
   }
 }
 
-/* Citation stats on the About page (data: _data/citations.yml) */
-.cite-block {
-  margin: 1.5em 0 0.5em;
+/* Research Impact card (About page). Data: _data/citations.yml */
+
+.impact {
+  position: relative;
+  margin: 2em 0 1em;
 }
 
-.cite-stats {
+.impact-head {
   display: flex;
-  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
   gap: 0.75em;
+  border-bottom: 2px solid #d6d6f7;
+  margin-bottom: 0.9em;
+
+  h2.news-heading.impact-title {
+    margin: 0;
+    border-bottom: 0;
+    padding-bottom: 0.3em;
+  }
 }
 
-.cite-stat {
+.impact-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: 0.75rem;
+  color: mix(#000, $gray, 20%);
+  text-decoration: none;
+
+  &:hover { color: #4B0082; }
+}
+
+.impact-dot {
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.impact-card {
+  padding: 1.1em 1.25em 0.8em;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid #d6d6f7;
+}
+
+.impact-stats {
+  display: flex;
+}
+
+.impact-stat {
   flex: 1 1 0;
   min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 0.6em 0.5em;
-  border-radius: 8px;
-  background-color: #d6d6f7;
+  padding: 0.1em 0.5em;
+
+  & + & { border-left: 1px solid #d6d6f7; }
 }
 
-.cite-num {
-  font-size: $type-size-3;
+.impact-num {
+  font-size: 2em;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.15;
   color: #4B0082;
+  font-variant-numeric: tabular-nums;
 }
 
-.cite-label {
-  font-size: $type-size-6;
+.impact-label {
+  font-size: 0.75rem;
   font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #2a1f9e;
+  white-space: nowrap;
+  color: mix(#000, $gray, 20%);
 }
 
-.cite-note {
+.impact-chart {
+  margin-top: 1em;
+}
+
+.impact-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.impact-area { fill: rgba(75, 0, 130, 0.08); }
+
+.impact-line {
+  fill: none;
+  stroke: #6a3fc9;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1.4s ease;
+}
+
+.impact-hover { fill: #fff; stroke: #6a3fc9; stroke-width: 2; }
+
+.impact-years {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.2em;
+  font-size: 0.7rem;
+  color: mix(#000, $gray, 10%);
+}
+
+.impact p.impact-note {
   margin: 0.5em 0 0;
-  font-size: $type-size-6;
-  color: mix(#000, $gray, 20%);
+  font-size: 0.75rem;
+  color: mix(#000, $gray, 10%);
   text-align: right;
+}
+
+.impact-tip {
+  position: absolute;
+  z-index: 5;
+  padding: 0.3em 0.6em;
+  border-radius: 6px;
+  background: #2a1f4d;
+  color: #fff;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.impact-anim .impact-area { opacity: 0; transition: opacity 0.8s ease 0.6s; }
+.impact-anim.is-visible .impact-area { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .impact-line { transition: none; }
 }

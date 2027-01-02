@@ -28,7 +28,8 @@ jobs:
       - name: Fetch citation counts
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
-        run: .venv/bin/python scripts/update_citations.py
+        run: .venv/bin/python -u scripts/update_citations.py
+        timeout-minutes: 6
 
       - name: Commit if the numbers changed
         id: commit
