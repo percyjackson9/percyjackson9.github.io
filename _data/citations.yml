@@ -1,7 +1,80 @@
 # Written by scripts/update_citations.py (weekly GitHub Action).
 citations: 147
+citations_5y: 107
 h_index: 6
+h_index_5y: 5
 i10_index: 4
+i10_index_5y: 3
+per_year:
+- year: 2018
+  count: 1
+- year: 2019
+  count: 9
+- year: 2020
+  count: 8
+- year: 2021
+  count: 20
+- year: 2022
+  count: 22
+- year: 2023
+  count: 20
+- year: 2024
+  count: 12
+- year: 2025
+  count: 29
+- year: 2026
+  count: 24
+papers:
+- title: Parametric optimization of abrasive water-jet machining processes using grey
+    wolf optimizer
+  year: 2018
+  citations: 92
+  url: https://scholar.google.com/citations?view_op=view_citation&citation_for_view=niXpFmgAAAAJ:d1gkVwhDpl0C
+- title: The continuous maximum capacity path interdiction problem
+  year: 2023
+  citations: 13
+  url: https://scholar.google.com/citations?view_op=view_citation&citation_for_view=niXpFmgAAAAJ:WF5omc3nYNoC
+- title: Early prediction of lithium-ion battery cycle life by machine learning methods
+  year: 2022
+  citations: 13
+  url: https://scholar.google.com/citations?view_op=view_citation&citation_for_view=niXpFmgAAAAJ:ufrVoPGSRksC
+- title: A multi-criteria decision support model for optimal cotton fibre blending
+  year: 2018
+  citations: 11
+  url: https://scholar.google.com/citations?view_op=view_citation&citation_for_view=niXpFmgAAAAJ:u5HHmVD_uO8C
+- title: A hybrid multi-criteria decision-making model for optimal coal blending
+  year: 2019
+  citations: 9
+  url: https://scholar.google.com/citations?view_op=view_citation&citation_for_view=niXpFmgAAAAJ:2osOgNQ5qMEC
+- title: A Multivariate Quality Loss Function Approach for Optimization of Spinning
+    Processes
+  year: 2018
+  citations: 7
+  url: https://scholar.google.com/citations?view_op=view_citation&citation_for_view=niXpFmgAAAAJ:9yKSN-GCB0IC
+- title: An optimization approach for biosurveillance in wastewater networks
+  year: 2025
+  citations: 2
+  url: https://scholar.google.com/citations?view_op=view_citation&citation_for_view=niXpFmgAAAAJ:0EnyYjriUFMC
+- title: Optimization Model and Solution Algorithm for the Design of Connected and
+    Compact Nature Reserves
+  year: 2023
+  citations: 0
+  url: https://scholar.google.com/citations?view_op=view_citation&citation_for_view=niXpFmgAAAAJ:UebtZRa9Y70C
+- title: Optimization Model and Solution Algorithm for the Design of Connected and
+    Compact Nature Reserves
+  year: 2023
+  citations: 0
+  url: https://scholar.google.com/citations?view_op=view_citation&citation_for_view=niXpFmgAAAAJ:hqOjcs7Dif8C
+- title: Exact Optimization Models and Algorithms for Large-Scale Location and Interdiction
+    Problems with Underlying Network Structure
+  year: 2023
+  citations: 0
+  url: https://scholar.google.com/citations?view_op=view_citation&citation_for_view=niXpFmgAAAAJ:_FxGoFyzp5QC
+- title: Parametric Optimization of Laser Beam Machining Processes Using a Shuffled
+    Frog Leaping Algorithm
+  year: 2017
+  citations: 0
+  url: https://scholar.google.com/citations?view_op=view_citation&citation_for_view=niXpFmgAAAAJ:u-x6o8ySG0sC
 source: Google Scholar
 source_url: https://scholar.google.com/citations?user=niXpFmgAAAAJ
 updated: '2027-01-02'
