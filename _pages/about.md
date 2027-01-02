@@ -11,6 +11,7 @@ I work as a Senior Data Scientist - Operations Research in the Crew and Catering
 
 I did my Bachelors (2018) in Production Engineering from Jadavpur University. During the course of 4 years, I have worked under the guidance of Dr. Shankar Chakraborty, in the field of optimization and decision making. During the Summer of 2017, I worked under Dr. Dipayan Sanyal, Chief Scientist, CSIR-CGCRI, studying and analysing the machinability of Alumina ceramics. My research interests are in Operations Research, with focus on algorithms and optimization.
 
+{% include citations.html %}
 
 <h2 class="news-heading">Recent Developments</h2>
 <ul class="news-list">

@@ -64,7 +64,7 @@ Technical Skills
 
 Publications
 ======
-**Citations:** 147 total · h-index 6 · i10-index 4 (Google Scholar, January 2027)
+{% assign c = site.data.citations %}**Citations:** {{ c.citations }} total · h-index {{ c.h_index }} · i10-index {{ c.i10_index }} (<a href="{{ c.source_url }}">{{ c.source }}</a>, updated {{ c.updated | date: "%b %-d, %Y" }})
 
 <div class="pub-group">
 <button type="button" class="collapsible">Book Chapters</button>
