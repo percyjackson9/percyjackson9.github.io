@@ -258,6 +258,7 @@ h2.news-heading {
   svg {
     width: 20px;
     height: 20px;
+    flex-shrink: 0;
   }
 }
 
@@ -398,7 +399,13 @@ h2.news-heading {
   .impact-line { transition: none; }
 }
 
-/* Links inside running text: make them look clickable */
+/* Links inside running text: make them look clickable.
+   Older pages wrap links in <u>; drop that so there is only one underline. */
+.page__content u,
+.archive u {
+  text-decoration: none;
+}
+
 .page__content p a:not(.btn),
 .page__content li a:not(.btn),
 .archive > p a,

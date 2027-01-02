@@ -11,7 +11,7 @@ I'm a Senior Data Scientist in Operations Research at **United Airlines** in Chi
 
 Before joining United full time, I earned my Ph.D. in Industrial Engineering from **Arizona State University** in 2023, advised by Dr. Jorge A. Sefair. My dissertation developed exact optimization models and algorithms for large-scale location and interdiction problems on networks, with applications in wastewater surveillance, wireless sensor networks and transportation. This work led to papers in the _European Journal of Operational Research_ and _IISE Transactions_ (see [Research](/research/)). In the summer of 2022, I interned with United's Network Strategy and Planning team, working on speeding up the fleet assignment model.
 
-I did my Bachelor's in Production Engineering at **Jadavpur University** (2018), where I graduated first in my class and worked with Dr. Shankar Chakraborty on optimization and multi-criteria decision making. My interests are in combinatorial algorithms, mixed-integer programming and network optimization. Outside work, I sing, sketch and play table tennis (more on my [Hobbies](/extrac/) page).
+I did my Bachelor's in Production Engineering at **Jadavpur University** (2018), where I graduated first in my class and worked with Dr. Shankar Chakraborty on optimization and multi-criteria decision making. My interests are in combinatorial algorithms, mixed-integer programming and network optimization. Outside work, I sing, sketch, take photographs and play table tennis, and lately I have been learning the piano and looking after a few houseplants (more on my [Hobbies](/extrac/) page).
 
 {% include citations.html %}
 
